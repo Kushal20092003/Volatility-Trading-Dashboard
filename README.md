@@ -1,6 +1,40 @@
-A Python-based quantitative finance application designed to analyse
-equity market volatility, forecast financial risk and evaluate systematic
-volatility-targeting strategies across Indian and US equity markets.
+# Volatility Trading Dashboard
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Finance](https://img.shields.io/badge/Quantitative-Finance-green)
+![Model](https://img.shields.io/badge/Models-GARCH%20%7C%20EWMA-orange)
+![Analysis](https://img.shields.io/badge/Analysis-Time%20Series-purple)
+![Status](https://img.shields.io/badge/Status-Functional-success)
+
+A Python-based quantitative research platform for equity volatility
+forecasting, financial risk modelling and systematic strategy
+backtesting across Indian and US equity markets.
+
+## Project Highlights
+
+| Parameter | Details |
+|---|---|
+| Equity Coverage | 100 Indian and US Equities |
+| Markets | India and United States |
+| Historical Data | Up to 10 Years |
+| Forecasting Models | Historical Volatility, EWMA, GARCH(1,1) |
+| Validation | Walk-Forward Validation |
+| Trading Strategies | Buy & Hold, EWMA Targeting, GARCH Targeting |
+| Forecast Evaluation | RMSE, MAE, QLIKE |
+| Portfolio Evaluation | CAGR, Sharpe Ratio, Maximum Drawdown |
+
+## Key Research Results
+
+Based on a ten-year historical analysis of the NIFTY 50 index:
+
+- Evaluated **2,213 out-of-sample volatility forecasts**.
+- Reduced variance forecasting RMSE by **6.09%** using GARCH.
+- Reduced variance forecasting MAE by **10.15%** using GARCH.
+- Reduced annualised portfolio volatility by **28.31%**.
+- Reduced maximum drawdown by **50.56%** relative to Buy & Hold.
+
+These risk reductions were accompanied by lower annualised returns
+and a lower Sharpe ratio than the benchmark.
 
 ---
 
@@ -30,7 +64,54 @@ The central research question of this project is:
 The project combines theoretical financial models with empirical
 evaluation using historical market data.
 
+## Dashboard Preview
+
+The following dashboard demonstrations use two years of historical
+daily market data to illustrate volatility dynamics, forecasting
+performance and systematic portfolio allocation across Indian and
+US equity markets.
+
+### Indian Equity Market — NIFTY 50
+
+#### Volatility Analysis
+
+Historical realised volatility, rolling percentile bands,
+volatility regime classification and mean-reversion analysis.
+
+<img width="1393" height="899" alt="image" src="https://github.com/user-attachments/assets/b4ff82dc-c63e-4adc-bbea-590e4ed3fb98" />
+
+
+#### Forecasting and Strategy Backtesting
+
+Comparative evaluation of Historical Volatility, EWMA and
+GARCH(1,1) across 242 out-of-sample forecasts.
+
+<img width="1113" height="780" alt="image" src="https://github.com/user-attachments/assets/fd790d15-e1d6-492a-8cbe-db98932ca9b9" />
+
+
 ---
+
+### US Equity Market — S&P 500
+
+#### Volatility Analysis
+
+Historical volatility estimation, volatility persistence and
+statistical regime classification for the S&P 500 index.
+
+<img width="1395" height="895" alt="image" src="https://github.com/user-attachments/assets/646e4380-eed8-4e2f-a391-eb07fc62aa91" />
+
+
+#### Forecasting and Strategy Backtesting
+
+Comparative assessment of volatility forecasting models and
+dynamic portfolio allocation strategies against the S&P 500
+buy-and-hold benchmark.
+
+<img width="1113" height="776" alt="image" src="https://github.com/user-attachments/assets/9269491c-eb6c-46e9-a667-807ae0003a67" />
+
+
+---
+
 
 ## 2. Research Objectives
 
