@@ -16,27 +16,46 @@ backtesting across Indian and US equity markets.
 |---|---|
 | Equity Coverage | 100 Indian and US Equities |
 | Markets | India and United States |
-| Historical Data | Up to 10 Years |
+| Historical Data Availability | Up to 10 Years |
+| Empirical Research Period | 2 Years |
+| Research Benchmarks | NIFTY 50 and S&P 500 |
 | Forecasting Models | Historical Volatility, EWMA, GARCH(1,1) |
 | Validation | Walk-Forward Validation |
+| Out-of-Sample Forecasts | 490 |
 | Trading Strategies | Buy & Hold, EWMA Targeting, GARCH Targeting |
 | Forecast Evaluation | RMSE, MAE, QLIKE |
 | Portfolio Evaluation | CAGR, Sharpe Ratio, Maximum Drawdown |
+| Target Annualised Volatility | 12% |
 
 ## Key Research Results
 
-Based on a ten-year historical analysis of the NIFTY 50 index:
+Based on a comparative empirical analysis of two years of
+historical daily market data across the NIFTY 50 and S&P 500:
 
-- Evaluated **2,213 out-of-sample volatility forecasts**.
-- Reduced variance forecasting RMSE by **6.09%** using GARCH.
-- Reduced variance forecasting MAE by **10.15%** using GARCH.
-- Reduced annualised portfolio volatility by **28.31%**.
-- Reduced maximum drawdown by **50.56%** relative to Buy & Hold.
+- Evaluated **490 out-of-sample volatility forecasts** across
+  Indian and US equity markets.
 
-These risk reductions were accompanied by lower annualised returns
-and a lower Sharpe ratio than the benchmark.
+- GARCH(1,1) achieved the lowest variance RMSE and QLIKE
+  across both market indices.
 
----
+- EWMA achieved the lowest variance MAE across both markets.
+
+- GARCH-based volatility targeting reduced annualised
+  portfolio volatility by **20.12% for NIFTY 50** and
+  **22.61% for the S&P 500** relative to Buy & Hold.
+
+- EWMA-based volatility targeting reduced S&P 500 maximum
+  drawdown from **11.84% to 9.31%** in magnitude.
+
+- Both volatility-targeting strategies achieved portfolio
+  volatility relatively close to the predefined 12% risk target.
+
+- Buy & Hold achieved higher annualised returns and Sharpe
+  ratios across both markets during the evaluation period.
+
+The empirical findings highlight the relationship between
+volatility forecasting accuracy, systematic risk management
+and portfolio performance under different market conditions.
 
 ## 1. Project Overview
 
@@ -66,10 +85,24 @@ evaluation using historical market data.
 
 ## Dashboard Preview
 
-The following dashboard demonstrations use two years of historical
-daily market data to illustrate volatility dynamics, forecasting
-performance and systematic portfolio allocation across Indian and
-US equity markets.
+The following screenshots demonstrate the application of the
+Volatility Trading Dashboard across Indian and US equity markets
+using two years of historical daily market data.
+
+The NIFTY 50 and S&P 500 were selected as representative
+benchmarks to evaluate volatility dynamics, forecasting accuracy
+and systematic portfolio risk management.
+
+| Research Parameter | NIFTY 50 | S&P 500 |
+|---|---|---|
+| Market | India | United States |
+| Ticker | ^NSEI | ^GSPC |
+| Historical Duration | 2 Years | 2 Years |
+| Latest Observation | 24 December 2026 | 24 December 2026 |
+| Realised Volatility Observations | 465 | 471 |
+| Out-of-Sample Forecasts | 242 | 248 |
+| Initial Training Returns | 252 | 252 |
+| Target Annualised Volatility | 12% | 12% |
 
 ### Indian Equity Market — NIFTY 50
 
@@ -103,9 +136,10 @@ statistical regime classification for the S&P 500 index.
 
 #### Forecasting and Strategy Backtesting
 
-Comparative assessment of volatility forecasting models and
-dynamic portfolio allocation strategies against the S&P 500
-buy-and-hold benchmark.
+Comparative evaluation of Historical Volatility, EWMA and
+GARCH(1,1) across 248 out-of-sample forecasts, alongside
+systematic volatility-targeting strategies benchmarked
+against Buy & Hold.
 
 <img width="1113" height="776" alt="image" src="https://github.com/user-attachments/assets/9269491c-eb6c-46e9-a667-807ae0003a67" />
 
@@ -621,199 +655,380 @@ risk-adjusted performance and downside exposure.
 
 ## 8. Empirical Results
 
-### NIFTY 50 Case Study
+A comparative empirical study was conducted using two years
+of historical daily market data for the NIFTY 50 and S&P 500
+indices.
 
-An empirical analysis was conducted using approximately ten years
-of historical NIFTY 50 daily market data.
+The research evaluates historical volatility dynamics,
+conditional variance forecasting, mean-reversion behaviour
+and the effectiveness of systematic volatility-targeting
+strategies across two different equity markets.
 
-| Research Parameter | Value |
-|---|---|
-| Instrument | NIFTY 50 |
-| Historical duration | 10 years |
-| Latest observation | 24 December 2026 |
-| Realised volatility observations | 2,436 |
-| Out-of-sample forecasts | 2,213 |
-| Backtesting start date | 2 January 2018 |
-| Backtesting end date | 24 December 2026 |
+### 8.1 Research Dataset
 
-### 8.1 Historical Volatility Analysis
+| Research Parameter | NIFTY 50 | S&P 500 |
+|---|---|---|
+| Country | India | United States |
+| Historical Duration | 2 Years | 2 Years |
+| Data Frequency | Daily | Daily |
+| Latest Observation | 24 Dec 2026 | 24 Dec 2026 |
+| Volatility Lookback | 30 Sessions | 30 Sessions |
+| Realised Volatility Observations | 465 | 471 |
+| Initial Training Returns | 252 | 252 |
+| Out-of-Sample Forecasts | 242 | 248 |
+| Backtesting Start | 31 Dec 2025 | 31 Dec 2025 |
+| Backtesting End | 24 Dec 2026 | 24 Dec 2026 |
 
-| Metric | Result |
-|---|---:|
-| Current annualised volatility | 13.96% |
-| Volatility percentile | 62.30% |
-| Volatility rank | 38.71% |
-| Rolling mean volatility | 13.63% |
-| Volatility regime | Normal |
-| Regression slope | 0.4232 |
-| Coefficient of determination (R²) | 0.1797 |
-| Regression intersection | 14.16% |
+A total of 490 out-of-sample forecasts were evaluated across
+both markets using walk-forward validation.
 
-The regression results indicate a positive relationship between
-current and subsequent 30-session realised volatility.
+The initial 252 trading returns were allocated to model
+estimation, leaving approximately one year for out-of-sample
+forecast evaluation and portfolio backtesting.
 
-The model explains approximately 17.97% of the in-sample variation
-in subsequent realised volatility.
+---
 
-### 8.2 Volatility Forecasting Results
+### 8.2 Historical Volatility Analysis
 
-A total of 2,213 out-of-sample forecasts were evaluated.
-
-| Model | Variance RMSE | Variance MAE | QLIKE |
-|---|---:|---:|---:|
-| Historical Volatility | 5.3577 | 1.2874 | 0.8320 |
-| EWMA | 5.1359 | 1.2459 | 0.7870 |
-| **GARCH(1,1)** | **5.0313** | **1.1567** | **0.7802** |
-
-GARCH(1,1) recorded the lowest forecasting loss across all three
-evaluation metrics.
-
-### 8.3 Forecasting Improvement
-
-Relative to the historical volatility benchmark:
-
-| Evaluation Metric | EWMA | GARCH |
+| Metric | NIFTY 50 | S&P 500 |
 |---|---:|---:|
-| RMSE reduction | 4.14% | **6.09%** |
-| MAE reduction | 3.22% | **10.15%** |
+| Current Realised Volatility | 13.96% | 26.20% |
+| Mean Volatility | 13.63% | 14.19% |
+| Volatility Percentile | 62.30% | 91.27% |
+| Volatility Rank | 38.71% | 84.00% |
+| Volatility Regime | Normal | High |
 
-### 8.4 Portfolio Backtesting Results
+#### Interpretation
 
-| Performance Metric | Buy & Hold | EWMA Target | GARCH Target |
+The NIFTY 50 exhibited realised volatility close to its
+historical reference mean, indicating relatively normal
+volatility conditions.
+
+The S&P 500 exhibited substantially elevated realised
+volatility, with its current volatility reaching the
+91.27th percentile of its reference distribution.
+
+The results demonstrate differences in prevailing market
+risk conditions across the two equity benchmarks.
+
+---
+
+### 8.3 Regression and Mean-Reversion Analysis
+
+Linear regression was employed to examine the relationship
+between current 30-session realised volatility and realised
+volatility over the subsequent 30 trading sessions.
+
+| Statistical Metric | NIFTY 50 | S&P 500 |
+|---|---:|---:|
+| Regression Slope | 0.3032 | 0.1358 |
+| Coefficient of Determination (R²) | 0.0889 | 0.0163 |
+| Mean-Reversion Intersection | 12.78% | 15.44% |
+| Explained Variation | 8.89% | 1.63% |
+
+#### Interpretation
+
+Both indices exhibited positive regression slopes below
+unity, consistent with partial volatility persistence and
+mean-reverting behaviour within the sample.
+
+The NIFTY 50 demonstrated a stronger linear relationship
+between current and subsequent realised volatility.
+
+However, the relatively low R² values indicate that current
+realised volatility alone explains a limited proportion of
+future realised volatility variation.
+
+These findings motivate the evaluation of conditional
+volatility forecasting models such as EWMA and GARCH.
+
+---
+
+### 8.4 Volatility Forecasting Results
+
+Three volatility forecasting models were evaluated using
+walk-forward validation.
+
+- Historical Volatility (30-Day Rolling Window)
+- Exponentially Weighted Moving Average (EWMA)
+- Generalised Autoregressive Conditional Heteroskedasticity
+  (GARCH)
+
+Forecast accuracy was evaluated using RMSE, MAE and QLIKE.
+
+**Lower loss values indicate better forecasting performance.**
+
+#### NIFTY 50 — 242 Out-of-Sample Forecasts
+
+| Model | Next Annualised Volatility | Variance RMSE | Variance MAE | QLIKE |
+|---|---:|---:|---:|---:|
+| Historical Volatility | 13.9576% | 1.5890 | 0.9269 | 0.8788 |
+| EWMA | 13.1424% | 1.5355 | **0.8976** | 0.8286 |
+| GARCH(1,1) | 12.0092% | **1.5352** | 0.9008 | **0.8047** |
+
+#### S&P 500 — 248 Out-of-Sample Forecasts
+
+| Model | Next Annualised Volatility | Variance RMSE | Variance MAE | QLIKE |
+|---|---:|---:|---:|---:|
+| Historical Volatility | 26.2040% | 2.3868 | 1.0957 | 1.0339 |
+| EWMA | 23.4552% | 2.3624 | **1.0813** | 0.9494 |
+| GARCH(1,1) | 18.7206% | **2.3581** | 1.1226 | **0.8944** |
+
+Daily squared log returns expressed in percentage units
+were used as a proxy for realised daily variance.
+
+The next annualised volatility column represents the latest
+one-session-ahead forecast, while the loss metrics summarise
+historical out-of-sample forecasting performance.
+
+---
+
+### 8.5 Forecasting Improvement
+
+Percentage improvement in forecast loss relative to the
+30-day historical volatility benchmark was calculated using:
+
+$$
+Improvement =
+\frac{Loss_{Benchmark}-Loss_{Model}}
+{Loss_{Benchmark}} \times 100
+$$
+
+#### NIFTY 50
+
+| Model | RMSE Improvement | MAE Improvement | QLIKE Improvement |
 |---|---:|---:|---:|
-| CAGR | **10.59%** | 7.04% | 7.39% |
-| Annualised Volatility | 16.84% | **11.83%** | 12.07% |
-| Sharpe Ratio | **0.6827** | 0.6344 | 0.6508 |
-| Maximum Drawdown | -38.44% | -19.35% | **-19.00%** |
+| Historical Volatility | Benchmark | Benchmark | Benchmark |
+| EWMA | 3.37% | 3.16% | 5.71% |
+| GARCH(1,1) | 3.39% | 2.82% | 8.43% |
 
-### 8.5 Risk Reduction Analysis
+#### S&P 500
 
-| Strategy | Relative Volatility Reduction | Relative Drawdown Reduction |
+| Model | RMSE Improvement | MAE Improvement | QLIKE Improvement |
+|---|---:|---:|---:|
+| Historical Volatility | Benchmark | Benchmark | Benchmark |
+| EWMA | 1.02% | 1.31% | 8.17% |
+| GARCH(1,1) | 1.20% | -2.46% | 13.49% |
+
+A negative improvement indicates that the model produced
+a higher forecasting loss than the historical benchmark.
+
+GARCH achieved the greatest improvement in QLIKE across
+both markets, while EWMA achieved the lowest MAE.
+
+---
+
+### 8.6 Portfolio Backtesting Results
+
+The forecasting models were subsequently evaluated within
+a systematic volatility-targeting portfolio framework.
+
+#### Backtesting Assumptions
+
+| Parameter | Assumption |
+|---|---|
+| Backtesting Period | 31 Dec 2025 – 24 Dec 2026 |
+| Target Annualised Volatility | 12% |
+| Maximum Equity Exposure | 100% |
+| Minimum Equity Exposure | 0% |
+| Transaction Costs | 5 basis points one-way |
+| Risk-Free Rate | 0% |
+| Cash Return | 0% |
+| Trade Execution | Next Trading Session's Close |
+| Initial Portfolio Value | 100 |
+
+#### NIFTY 50
+
+| Strategy | CAGR | Annualised Volatility | Sharpe Ratio | Maximum Drawdown |
+|---|---:|---:|---:|---:|
+| Buy & Hold | -3.4462% | 15.0059% | -0.1590 | -15.5601% |
+| EWMA Target | -5.6925% | 11.9621% | -0.4303 | -15.8568% |
+| GARCH Target | -6.3442% | 11.9865% | -0.4871 | -16.0441% |
+
+#### S&P 500
+
+| Strategy | CAGR | Annualised Volatility | Sharpe Ratio | Maximum Drawdown |
+|---|---:|---:|---:|---:|
+| Buy & Hold | 8.6770% | 15.9468% | 0.6013 | -11.8363% |
+| EWMA Target | 3.1685% | 12.8934% | 0.3064 | -9.3069% |
+| GARCH Target | 2.3758% | 12.3414% | 0.2519 | -10.1772% |
+
+---
+
+### 8.7 Risk Reduction Analysis
+
+Portfolio risk reduction was evaluated relative to the
+respective buy-and-hold benchmark.
+
+$$
+Risk\ Reduction =
+\frac{Risk_{Benchmark}-Risk_{Strategy}}
+{Risk_{Benchmark}} \times 100
+$$
+
+Maximum drawdown reduction was calculated using absolute
+drawdown magnitudes.
+
+#### NIFTY 50
+
+| Strategy | Volatility Reduction | Maximum Drawdown Reduction |
 |---|---:|---:|
 | Buy & Hold | Benchmark | Benchmark |
-| EWMA Target | 29.75% | 49.65% |
-| GARCH Target | 28.31% | 50.56% |
+| EWMA Target | 20.28% | -1.91% |
+| GARCH Target | 20.12% | -3.11% |
 
-Both volatility-targeting strategies achieved annualised portfolio
-volatility close to the predefined 12% target.
+#### S&P 500
 
-The GARCH-based strategy achieved the smallest maximum drawdown,
-while the buy-and-hold strategy generated the highest annualised
-return and Sharpe ratio.
+| Strategy | Volatility Reduction | Maximum Drawdown Reduction |
+|---|---:|---:|
+| Buy & Hold | Benchmark | Benchmark |
+| EWMA Target | 19.15% | 21.37% |
+| GARCH Target | 22.61% | 14.02% |
+
+Negative drawdown reduction indicates an increase in maximum
+drawdown magnitude relative to the benchmark.
+
+Both volatility-targeting strategies reduced annualised
+portfolio volatility across the two markets.
+
+However, the effectiveness of drawdown management varied
+between the NIFTY 50 and S&P 500.
 
 ---
 
 ## 9. Key Findings and Interpretations
 
-### 9.1 Volatility Forecasting
+### 9.1 Volatility Forecasting Accuracy
 
-GARCH(1,1) demonstrated superior numerical forecasting performance
-relative to historical volatility and EWMA during the NIFTY 50
-evaluation period.
+GARCH(1,1) achieved the lowest variance RMSE and QLIKE
+across both the NIFTY 50 and S&P 500.
 
-Compared with the historical volatility benchmark, GARCH reduced
-variance RMSE by 6.09% and MAE by 10.15%.
+Relative to historical volatility, GARCH reduced QLIKE by
+approximately 8.43% for the NIFTY 50 and 13.49% for the
+S&P 500.
 
-These findings support further investigation into the usefulness
-of conditional variance models for financial risk forecasting.
+EWMA achieved the lowest MAE across both markets,
+demonstrating the competitiveness of simpler exponentially
+weighted forecasting models.
 
-### 9.2 Volatility Persistence
+The differences in forecasting performance have not been
+tested for statistical significance.
 
-The empirical regression results indicate that current volatility
-contains information about subsequent volatility conditions.
+### 9.2 Volatility Persistence and Mean Reversion
 
-However, the relatively modest coefficient of determination
-demonstrates the limitations of relying exclusively on historical
-realised volatility to explain future market uncertainty.
+Both equity indices exhibited positive regression slopes
+below unity, consistent with partial volatility persistence
+and mean-reverting behaviour.
 
-### 9.3 Portfolio Risk Management
+The NIFTY 50 recorded an R² of 0.0889, while the S&P 500
+recorded an R² of 0.0163.
 
-The GARCH-based volatility-targeting strategy reduced annualised
-portfolio volatility from 16.84% to 12.07%, representing a relative
-reduction of approximately 28.31%.
+These results indicate that current realised volatility
+alone has limited explanatory power for subsequent
+30-session realised volatility.
 
-Maximum drawdown decreased from 38.44% to 19.00%, representing
-a relative reduction of approximately 50.56%.
+### 9.3 Market Regime Differences
 
-These findings demonstrate the potential effectiveness of dynamic
-portfolio allocation in controlling market risk during the
-evaluated period.
+The S&P 500 exhibited a high-volatility regime, with
+realised volatility reaching 26.20% and a volatility
+percentile of 91.27%.
 
-### 9.4 Risk-Return Trade-Off
+The NIFTY 50 exhibited a normal volatility regime, with
+realised volatility of 13.96% and a volatility percentile
+of 62.30%.
 
-Despite achieving lower volatility and smaller maximum drawdowns,
-both volatility-targeting strategies generated lower annualised
-returns than the buy-and-hold benchmark.
+These observations illustrate the importance of evaluating
+volatility relative to each market's historical distribution.
 
-The GARCH-based strategy generated a CAGR of 7.39%, compared with
-10.59% for the benchmark.
+### 9.4 Portfolio Risk Management
 
-The lower Sharpe ratios also indicate that the reduction in
-portfolio volatility was insufficient to compensate for the
-reduction in average excess returns under the stated assumptions.
+Both EWMA and GARCH volatility-targeting strategies
+successfully reduced annualised portfolio volatility across
+the two markets.
 
-### 9.5 Overall Research Conclusion
+GARCH-based volatility targeting achieved:
 
-The empirical results highlight an important distinction between
-statistical forecasting accuracy and investment performance.
+- 20.12% volatility reduction for the NIFTY 50.
+- 22.61% volatility reduction for the S&P 500.
 
-Although GARCH improved variance forecasting accuracy and reduced
-downside exposure, these improvements did not translate into
-higher absolute returns or superior Sharpe ratios during the
-evaluation period.
+Both GARCH portfolios achieved annualised volatility close
+to the predefined 12% risk target.
 
-The findings illustrate the importance of assessing quantitative
-investment strategies through multiple performance measures,
-including forecasting accuracy, portfolio volatility, drawdowns
-and risk-adjusted returns.
+### 9.5 Drawdown Management
+
+The effectiveness of volatility targeting differed across
+markets.
+
+For the S&P 500, EWMA reduced maximum drawdown magnitude
+by approximately 21.37%, while GARCH reduced it by
+approximately 14.02%.
+
+For the NIFTY 50, both strategies experienced marginally
+higher maximum drawdowns despite achieving lower
+annualised portfolio volatility.
+
+This illustrates that reducing overall portfolio volatility
+does not necessarily prevent large cumulative losses.
+
+### 9.6 Risk-Return Trade-Off
+
+Buy-and-hold achieved higher CAGR and Sharpe ratios than
+both volatility-targeting strategies across the two markets
+during the evaluation period.
+
+Although dynamic exposure management reduced portfolio
+fluctuations, the reduction in risk was accompanied by
+lower investment returns.
+
+### 9.7 Overall Research Conclusion
+
+The empirical findings demonstrate the potential of
+conditional volatility forecasting models for systematic
+portfolio risk management.
+
+GARCH and EWMA demonstrated improvements in selected
+forecasting metrics and enabled dynamic portfolio exposure
+management across Indian and US equity markets.
+
+However, improved statistical forecasting accuracy did not
+necessarily translate into superior risk-adjusted investment
+performance.
+
+The research highlights the importance of independently
+evaluating forecasting accuracy, portfolio risk reduction,
+drawdown management and investment returns.
+
+The findings remain conditional on the selected historical
+period, transaction cost assumptions and portfolio
+construction methodology.
 
 ---
 
 ## 10. Limitations
 
-The following limitations should be considered when interpreting
-the results:
+- The empirical analysis is based on two years of historical
+  daily market data, limiting exposure to different economic
+  cycles and extreme market conditions.
 
-- Historical financial relationships may change across market
-  regimes and economic conditions.
+- The initial 252 trading returns are allocated to model
+  estimation, leaving approximately one year for
+  out-of-sample evaluation.
 
-- Daily squared returns are noisy proxies for unobserved
-  conditional variance.
+- The comparative analysis is restricted to the NIFTY 50
+  and S&P 500 indices, despite the application's broader
+  equity coverage.
 
-- GARCH estimation assumes Gaussian innovations and a zero
-  conditional mean.
+- Overlapping rolling volatility windows introduce serial
+  dependence among regression observations.
 
-- Consecutive observations in the regression analysis contain
-  overlapping return windows, which can introduce serial
-  dependence.
+- The statistical significance of differences in forecasting
+  performance requires further investigation.
 
-- The backtesting framework assumes a zero cash return and
-  zero risk-free rate.
+- The results may be sensitive to the selected historical
+  period, volatility lookback window, model parameters and
+  target volatility assumptions.
 
-- Transaction costs are fixed at five basis points and may
-  differ from actual execution costs.
-
-- Signals are executed at the following close, creating a
-  difference between the one-step forecasting horizon and
-  the subsequent portfolio holding period.
-
-- The simulation excludes taxes, market impact, tracking error,
-  slippage beyond the specified cost assumption and final
-  liquidation costs.
-
-- The predefined equity universe is based on a fixed constituent
-  snapshot, which may introduce survivorship bias in historical
-  cross-sectional studies.
-
-- Statistical significance testing of forecast performance
-  differences has not yet been conducted.
-
-- The empirical results presented here are specific to NIFTY 50.
-  Further testing across individual equities and international
-  markets is required before drawing broader conclusions.
-
----
-
+  
 ## 11. Installation Instructions
 
 ### Prerequisites
